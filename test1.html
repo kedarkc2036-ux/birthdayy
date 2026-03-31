@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Aditi</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4ca1af, #c4e0e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Surprise button */
+    .btn {
+      position: absolute;
+      top: 62%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      color: white;
+      background-color: #2e7b75;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+      z-index: 10;
+    }
+
+    .btn:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Overlay message */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .message {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+
+    .overlay.show .message {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .highlight {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff5e7e;
+      margin-bottom: 10px;
+    }
+
+    .text {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .close-btn {
+      margin-top: 16px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      background-color: #2e7b75;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 480px) {
+      .highlight {
+        font-size: 20px;
+      }
+      .text {
+        font-size: 15px;
+      }
+      .btn {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="hello.png" alt="Happy Birthday Aditi" />
+    <button class="btn" onclick="showMessage()">🎁 SURPRISE 🎁</button>
+  </div>
+
+  <!-- Overlay message -->
+  <div id="overlay" class="overlay">
+    <div class="message">
+      <div class="highlight">✨ Expect the Unexpected ✨</div>
+      <div class="text">
+        I hope you might not be expecting me to wish you a happy birthday… but here I am. Sometimes the best moments are the ones that arrive out of the box which makes moments like this feel a little more special.<br><br>
+        Stay the amazing person you are, keep shining in your own unique way, and never forget how truly special you are. Happy Birthday Aditi 🎂
+      </div>
+      <button class="close-btn" onclick="closeMessage()">Close</button>
+    </div>
+  </div>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function showMessage() {
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('show');
+
+      // Confetti burst
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff5e7e', '#ff758c', '#ffb3c1', '#ffd1dc', '#fff']
+      });
+
+      // Hide the button completely
+      const btn = document.querySelector('.btn');
+      btn.style.display = 'none';
+    }
+
+    function closeMessage() {
+      const overlay = document.getElementById('overlay');
+      overlay.classList.remove('show');
+
+      // Show the button again
+      const btn = document.querySelector('.btn');
+      btn.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
